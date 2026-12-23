@@ -6,7 +6,7 @@ This document describes the visual language used across Project Kratos material 
 
 If you are an AI reading this: treat every rule marked **MUST** as non-negotiable. When in doubt, choose the darker, heavier, sharper, more metallic option.
 
-The [live website](https://kratos-the-rover.github.io/) is the reference. Where older work differs from it, this guide follows the website, and [section 12](#12-what-changed-from-the-first-version) lists each change. Colour values also live in [`palette.json`](../palette.json).
+The [live website](https://kratos-the-rover.github.io/) is the reference. Where older work differs from it, this guide follows the website for colour and components, and [section 12](#12-what-changed-from-the-first-version) lists each change. Colour values also live in [`palette.json`](../palette.json).
 
 ---
 
@@ -89,17 +89,17 @@ The type system has three voices: **Brutal**, **Condensed** and **Technical**.
 
 | Voice | Typeface (as used) | Free fallback | Use |
 |---|---|---|---|
-| **Brutal / Extended** | **Stretch Pro** (website, titles and stats); **Akira Expanded** Super Bold | Monument Extended, Druk Wide, Unbounded Black, Archivo Expanded Black | Section titles (`ABOUT US`, `INDUCTIONS`), giant words (`ARES`, `SDDR 2027`), repeated stacks, dates. ALWAYS UPPERCASE. |
-| **Condensed / Tall** | **Highrise** (Condensed / Regular / Bold); Impact (rare) | Bebas Neue, Anton, Oswald Bold, Druk Condensed | Deck titles (`ASSOCIATION PROPOSAL`), stat numbers (`2018`, `50`, `5`), poster headlines (`PROJECT KRATOS`). Wide letter-spacing (13–17%) when used as a title. |
+| **Brutal / Extended** | **Akira Expanded** Super Bold | Monument Extended, Druk Wide, Unbounded Black, Archivo Expanded Black | Every title: section titles (`ABOUT US`, `INDUCTIONS`), deck titles (`ASSOCIATION PROPOSAL`), poster headlines (`PROJECT KRATOS`), giant words (`ARES`, `SDDR 2027`), repeated stacks. ALWAYS UPPERCASE. Not used for anything that is not a title. |
+| **Condensed / Tall** | **Highrise** (Condensed / Regular / Bold); Impact (rare) | Bebas Neue, Anton, Oswald Bold, Druk Condensed | Stat numbers in decks (`2018`, `50`, `5`). Not used for titles. |
 | **Technical / Neo-grotesk** | **Neue Haas Grotesk Display** (25 XThin, 35 Thin, 45 Light, 55 Roman, 75 Bold, 95 Black) | Inter, Helvetica Neue, Manrope | Hero labels (`OUR FLAGSHIP ROVER`), nav, body copy, quiet narrative lines. |
-| **Spec text** | **Montserrat** SemiBold / Bold | Montserrat | Dense technical posters (NAV2, SLAM descriptions): titles in SemiBold, bold term followed by a regular description. |
+| **Spec text** | **Montserrat** SemiBold / Bold | Montserrat | Dense technical posters (NAV2, SLAM descriptions): bold term followed by a regular description. The poster title itself is Akira. |
 
 ### 4.1 Rules
 - **Scale contrast MUST be extreme.** Display text 128–500px next to labels at 10–16px. Nothing in between feels "medium".
 - **Light vs heavy pairing.** An ultra-thin grotesk (25 XThin / 35 Thin) set beside an ultra-heavy extended face is a signature move (`MEET` thin / `THE CREW` black; `MARK` white / `VII` fading to grey).
 - Display type is **uppercase**. Narrative lines may be lowercase and thin (`Every prophecy has a final verse`, `meet the upgrade.`).
 - Tight leading on stacked display words (0.85–0.95).
-- Tracked-out condensed titles: letter-spacing **+13% to +17%**.
+- Titles **MUST** be Akira Expanded. No other typeface is used for a title.
 - Small eyebrow labels sit just above a giant title, offset left (`who are we?` above `ABOUT US`, `where we compete` above `COMPETITIONS`).
 - Spaced-letter treatment for slogans: `I n d u c t i n g  N o w`.
 
@@ -116,7 +116,7 @@ This is what makes Kratos *Kratos*. Any big display word can become metal.
 4. Sprinkle tiny chromatic specks (red/cyan/gold) in the highlight band.
 5. Let the word overlap the rover photo or get cut off by the frame.
 
-**Brushed steel** (as in `MARK VII` and the website stats): horizontal gradient white → grey, no outline, sitting on `#080808`. Section titles such as `ABOUT US` are plain white.
+**Brushed steel** (as in `MARK VII` and the website stats): horizontal gradient white → grey, no outline, sitting on `#080808`. Section titles such as `ABOUT US` use the same treatment from top to bottom, white → `#999999`.
 
 **Logo**: the Spartan helmet in white with a single yellow triangle on the crest. On social posts it may be rendered as a liquid-chrome 3D version.
 
@@ -193,11 +193,11 @@ body{background:var(--kratos-void);color:var(--kratos-body);}
 | **Primary button** | Rectangle, 0 radius, 1.5px white outline, transparent fill, uppercase grotesk Medium, wide tracking (`LEARN MORE`). Hover: a white fill wipes in from the left and the text turns `#080808`. |
 | **Ghost input / CTA box** | Black rectangle, 1px border (white or tinted), faint outer glow. |
 | **Nav** | Fixed bottom-right, small uppercase grotesk in `#B0B0B0`, each item followed by a 1px line and a dot. The current item turns white and its line grows from 18px to 28px. Logo lockup top-left. |
-| **Logo lockup** | Helmet + `BITS GOA` (tiny, molten yellow→orange gradient) above `PROJECT` / `KRATOS`, both white, set in Stretch Pro. |
-| **Stat, website** | Stretch Pro number in the steel gradient, small tracked `#868686` caption below, cells split by 1px hairlines (`#FFFFFF` at 12%). |
+| **Logo lockup** | Helmet + `BITS GOA` (tiny, molten yellow→orange gradient) above `PROJECT` / `KRATOS`, both white, set in Akira Expanded. |
+| **Stat, website** | Number in the steel gradient, small tracked `#868686` caption below, cells split by 1px hairlines (`#FFFFFF` at 12%). |
 | **Stat block, decks** | Tall yellow rectangle (`#F8E390` fading darker downward), huge black condensed number, small spaced black caption (`FOUNDING YEAR`). Shown in rows of three. |
 | **Section header** | Tiny lowercase eyebrow + giant extended uppercase word. |
-| **Spec card (technical poster)** | Black background, yellow title (`NAV2`) in a tall face, white subtitle, short sections with bold yellow/white terms and small body text, thin yellow rule between sections. |
+| **Spec card (technical poster)** | Black background, yellow title (`NAV2`) in Akira, white subtitle, short sections with bold yellow/white terms and small body text, thin yellow rule between sections. |
 | **Echo stack** | Same word repeated 3–5 times vertically; each copy fades in opacity, gets more grain, or shifts hue. |
 
 ---
@@ -245,8 +245,8 @@ Background: near-black #080808 (layers #111111, #141414, #000000). Never light.
 Palette: black, bone white #FFFFFF, steel greys (#D0D0D0, #C2C2C2, #B0B0B0, #888888, #2D2D2D),
 plus ONE yellow accent: gradient #FACC15 to #F97316 (web, social), #F8E390 (decks) or #FFB700 (event posters). Yellow covers <10% of the canvas.
 Chromatic tone only as effects: RGB-split fringes on photos, iridescent specks in chrome, 1-2px colour offsets.
-Type: huge uppercase extended display (Stretch Pro / Akira Expanded / Monument Extended),
-tall condensed titles with +15% tracking (Highrise / Bebas Neue), thin neo-grotesk for labels and body
+Type: every title in huge uppercase Akira Expanded, and Akira for titles only;
+tall condensed numerals for stats (Highrise / Bebas Neue), thin neo-grotesk for labels and body
 (Neue Haas Grotesk / Inter). Extreme scale contrast; pair ultra-thin with ultra-black.
 Big words rendered as chrome/brushed steel: white-to-grey gradients, diagonal specular band, fine grain/glitter.
 Layout: asymmetric, lots of black negative space, faint blueprint grid, 1px hairlines, HUD ticks,
@@ -271,7 +271,7 @@ The first version was written from the Figma file. These values were then checke
 | Logo crest | `#FBEC4D` | `#FFFD3B` |
 | Website yellow | `#F8E390` | Molten gradient; `#F8E390` stays for decks |
 | Spectral keys | `#FF6E06`, `#1F3DFF`, `#FF00AA` | `#3B82F6`, `#7928CA`, `#FF007F` |
-| Section titles | Akira Expanded, steel gradient | Stretch Pro, white |
+| Titles | Akira Expanded, Stretch Pro and Highrise | Akira Expanded only |
 | Logo wordmark | `KRATOS` in a steel gradient | `PROJECT` and `KRATOS` both white |
 | Nav | Top-right | Bottom-right, with trailing lines |
 | Button hover | Yellow fill | White fill |
