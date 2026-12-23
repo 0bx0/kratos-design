@@ -1,8 +1,6 @@
 <img src="assets/cover.png" width="100%" alt="Project Kratos design guide, BITS Goa Mars rover team"/>
 
-This guide covers how Project Kratos looks in print, on social media, in decks and on the web. The visuals should feel like the rover looks: heavy, raw, machined, a little dangerous.
-
-Use this page for the essentials. The [full style guide](docs/style-guide.md) has the detailed rules, component specs and copywriting notes.
+This guide covers how Project Kratos looks in print, on social media, in decks and on the web. 
 
 **Contents:** [Principles](#principles) · [Logo](#logo) · [Colour](#colour) · [Typography](#typography) · [Metal](#metal) · [Layout](#layout) · [Imagery](#imagery) · [Files](#files)
 
@@ -13,12 +11,11 @@ Use this page for the essentials. The [full style guide](docs/style-guide.md) ha
 	</picture>
 </h2>
 
-1. **Dark is the default.** Designs start near black. Light comes out of the dark and never fills the canvas.
-2. **Type is the hero.** A headline can be larger than the photograph. A poster can be 70% type.
+1. **Dark whenever you can lmfao** Designs start near black. Light comes out of the dark and never fills the canvas.
+2. **Type is the hero.** A headline can be larger than the photograph, a poster can be 70% type, 
 3. **Metal, not paint.** Big display words are chrome or brushed steel instead of flat colour.
 4. **One yellow, used sparingly.** It marks the single most important thing and stays under 10% of the canvas.
-5. **Hard edges only.** Corner radius is 0 everywhere.
-6. **Real hardware.** Photograph the actual rover, in dirt, with its wiring showing.
+5. **Hard edges only.** Corner radius is 0 everywhere. We're not cocomelon.
 
 <h2 id="logo">
 	<picture>
@@ -119,6 +116,7 @@ Reserve chrome for the biggest word in a piece.
 3. Add fine grain so the surface reads as brushed metal.
 4. Put a few tiny red, cyan and gold specks in the highlight.
 5. Let the word overlap the rover, or crop it with the frame.
+6. Add some chromatic colours over the metal, I couldn't include it here :(
 
 <h2 id="layout">
 	<picture>
@@ -168,5 +166,3 @@ Show the real rover at work: on dirt and slopes, with cables, battery packs and 
 | [`assets/logo`](assets/logo) | Helmet in white and in black, transparent PNG |
 
 To change a colour, edit `palette.json` and run `python scripts/build.py`. To redraw the titles and figures, run `python scripts/render_art.py` with the fonts installed.
-
-Questions: [kratosbitsgoa@gmail.com](mailto:kratosbitsgoa@gmail.com)
