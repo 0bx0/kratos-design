@@ -1,0 +1,66 @@
+{
+  "name": "Project Kratos",
+  "version": "1.0.0",
+  "sources": {
+    "site": "https://kratos-the-rover.github.io/",
+    "figma": "Project Kratos Figma file, as recorded in the original design philosophy document"
+  },
+  "groups": {
+    "void": {
+      "name": "Void",
+      "about": "Surfaces. Everything starts here and light comes out of it.",
+      "colors": {
+        "pitch": { "name": "Pitch", "hex": "#000000", "role": "Deepest shadows, bottom info bars", "source": "figma" },
+        "void": { "name": "Void", "hex": "#080808", "role": "Page background", "source": "site" },
+        "frame": { "name": "Frame", "hex": "#111111", "role": "Bed behind image cards", "source": "site" },
+        "plate": { "name": "Plate", "hex": "#141414", "role": "Bed behind photos and video", "source": "site" },
+        "carbon": { "name": "Carbon", "hex": "#1C1C1C", "role": "Raised layer", "source": "figma" },
+        "slag": { "name": "Slag", "hex": "#202020", "role": "Highest layer", "source": "figma" }
+      }
+    },
+    "steel": {
+      "name": "Steel",
+      "about": "Type, lines and metal. Most of what you see on top of Void.",
+      "colors": {
+        "bone": { "name": "Bone", "hex": "#FFFFFF", "role": "Headlines, logo, active states", "source": "site" },
+        "chrome": { "name": "Chrome", "hex": "#D0D0D0", "role": "First stop down in every steel gradient", "source": "site" },
+        "body": { "name": "Body", "hex": "#C2C2C2", "role": "Body copy", "source": "site" },
+        "label": { "name": "Label", "hex": "#B0B0B0", "role": "Eyebrows, side nav, nav lines", "source": "site" },
+        "iron": { "name": "Iron", "hex": "#888888", "role": "Lower stop in steel gradients", "source": "site" },
+        "muted": { "name": "Muted", "hex": "#868686", "role": "Kickers and stat captions", "source": "site" },
+        "shade": { "name": "Shade", "hex": "#555555", "role": "Final stop of the hero gradient", "source": "site" },
+        "gunmetal": { "name": "Gunmetal", "hex": "#2D2D2D", "role": "Dividers, inactive states", "source": "figma" }
+      }
+    },
+    "signal": {
+      "name": "Signal",
+      "about": "The warning light. One yellow per piece, under 10% of the canvas.",
+      "colors": {
+        "molten": { "name": "Molten", "hex": "#FACC15", "role": "Start of the BITS GOA tag gradient", "source": "site" },
+        "ember": { "name": "Ember", "hex": "#F97316", "role": "End of the BITS GOA tag gradient", "source": "site" },
+        "crest": { "name": "Crest", "hex": "#FFFD3B", "role": "The helmet crest, and nothing else", "source": "site" },
+        "kratos-yellow": { "name": "Kratos Yellow", "hex": "#F8E390", "role": "Decks: stat blocks and edge bars", "source": "figma" },
+        "hazard": { "name": "Hazard", "hex": "#FFB700", "role": "Event posters: dates and venues", "source": "figma" }
+      }
+    },
+    "spectral": {
+      "name": "Spectral",
+      "about": "Tone only. Glows and fringes at low opacity, never a fill, button or block.",
+      "colors": {
+        "orbit": { "name": "Orbit", "hex": "#3B82F6", "role": "Background glow at 8 to 14%", "source": "site" },
+        "nebula": { "name": "Nebula", "hex": "#7928CA", "role": "Background glow at 7 to 16%", "source": "site" },
+        "fringe": { "name": "Fringe", "hex": "#FF007F", "role": "Streaks and colour-split edges", "source": "site" }
+      }
+    }
+  },
+  "gradients": {
+    "steel": { "name": "Steel", "angle": 90, "stops": [["#FFFFFF", 0], ["#D0D0D0", 50], ["#888888", 100]], "role": "Numbers and stats", "source": "site" },
+    "steel-hero": { "name": "Steel, hero", "angle": 90, "stops": [["#FFFFFF", 0], ["#D0D0D0", 35], ["#888888", 70], ["#555555", 100]], "role": "The MARK VII title", "source": "site" },
+    "tag": { "name": "Molten tag", "angle": 90, "stops": [["#FACC15", 0], ["#F97316", 100]], "role": "BITS GOA, above the wordmark", "source": "site" }
+  },
+  "overlays": {
+    "line": { "value": "#FFFFFF1F", "role": "Hairline dividers" },
+    "grid-major": { "value": "#FFFFFF26", "role": "Blueprint grid, 40px" },
+    "grid-minor": { "value": "#FFFFFF0D", "role": "Blueprint grid, 10px" }
+  }
+}

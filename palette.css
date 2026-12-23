@@ -1,0 +1,42 @@
+/* Generated from palette.json by scripts/build.py. Do not edit. */
+:root {
+  /* Void */
+  --kratos-pitch: #000000;
+  --kratos-void: #080808;
+  --kratos-frame: #111111;
+  --kratos-plate: #141414;
+  --kratos-carbon: #1C1C1C;
+  --kratos-slag: #202020;
+
+  /* Steel */
+  --kratos-bone: #FFFFFF;
+  --kratos-chrome: #D0D0D0;
+  --kratos-body: #C2C2C2;
+  --kratos-label: #B0B0B0;
+  --kratos-iron: #888888;
+  --kratos-muted: #868686;
+  --kratos-shade: #555555;
+  --kratos-gunmetal: #2D2D2D;
+
+  /* Signal */
+  --kratos-molten: #FACC15;
+  --kratos-ember: #F97316;
+  --kratos-crest: #FFFD3B;
+  --kratos-yellow: #F8E390;
+  --kratos-hazard: #FFB700;
+
+  /* Spectral */
+  --kratos-orbit: #3B82F6;
+  --kratos-nebula: #7928CA;
+  --kratos-fringe: #FF007F;
+
+  /* Overlays */
+  --kratos-line: #FFFFFF1F;
+  --kratos-grid-major: #FFFFFF26;
+  --kratos-grid-minor: #FFFFFF0D;
+
+  /* Gradients */
+  --kratos-gradient-steel: linear-gradient(90deg, #FFFFFF 0%, #D0D0D0 50%, #888888 100%);
+  --kratos-gradient-steel-hero: linear-gradient(90deg, #FFFFFF 0%, #D0D0D0 35%, #888888 70%, #555555 100%);
+  --kratos-gradient-tag: linear-gradient(90deg, #FACC15 0%, #F97316 100%);
+}
