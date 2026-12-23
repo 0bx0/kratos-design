@@ -1,18 +1,22 @@
-"""Render the banner, section headers and footer to PNG.
+"""Render the banner, headers, colour plates and footer to PNG.
 
     python scripts/render_art.py
 
 Needs Microsoft Edge or Google Chrome, and Stretch Pro plus Neue Haas Grotesk
 Display installed on this machine. The fonts are not part of this repo.
 """
+import json
 import os
 import shutil
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+
+PALETTE = json.loads((ROOT / "palette.json").read_text(encoding="utf-8"))
 
 HEADERS = {
     "philosophy": ("how should it feel?", "PHILOSOPHY"),
@@ -35,6 +39,10 @@ body { width: 1600px; background: var(--kratos-void); overflow: hidden; position
   linear-gradient(var(--kratos-grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--kratos-grid-major) 1px, transparent 1px),
   linear-gradient(var(--kratos-grid-minor) 1px, transparent 1px), linear-gradient(90deg, var(--kratos-grid-minor) 1px, transparent 1px);
   background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px; }
+.decor { right: 48px; top: 40px; width: 420px; border-top: 1px solid #ffffff55; padding-top: 10px; display: flex; justify-content: space-between;
+  font-weight: 500; font-size: 17px; letter-spacing: 4px; color: #ffffff99; }
+.decor:before, .decor:after { content: ""; position: absolute; top: -7px; width: 1px; height: 13px; background: #ffffff99; }
+.decor:before { left: 0; } .decor:after { right: 0; }
 .tag { background: var(--kratos-gradient-tag); -webkit-background-clip: text; color: transparent; font-weight: 500; }
 """
 
@@ -51,11 +59,6 @@ body { height: 1000px; }
   -webkit-background-clip: text; color: transparent;
   background-image: linear-gradient(112deg, #565656 0%, #8f8f8f 13%, #eeeeee 24%, #ffffff 28%, #8a8a8a 40%, #5a5a5a 52%, #d6d6d6 67%, #ffffff 72%, #929292 84%, #555555 100%); }
 .label { font-weight: 500; letter-spacing: 5px; font-size: 20px; color: #ccc; }
-.nav { right: 56px; top: 44px; text-align: right; font-size: 15px; letter-spacing: 3px; color: var(--kratos-label); }
-.nav div { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-bottom: 15px; }
-.nav i { width: 36px; height: 1px; background: var(--kratos-label); }
-.nav b { width: 2px; height: 2px; background: var(--kratos-label); }
-.nav .on { color: #fff; } .nav .on i { width: 56px; background: #fff; }
 </style>
 <svg width="0" height="0" style="position:absolute"><filter id="metal" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
   <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
@@ -72,7 +75,7 @@ body { height: 1000px; }
 </filter></svg>
 <div class="abs neb1"></div><div class="abs neb2"></div><div class="abs spot"></div><div class="grid"></div>
 <div class="abs echo stretch"><div>MEET THE UPGRADE</div><div style="opacity:.62">MEET THE UPGRADE</div><div style="opacity:.34">MEET THE UPGRADE</div><div style="opacity:.14">MEET THE UPGRADE</div></div>
-<div class="abs nav"><div class="on">PHILOSOPHY<i></i><b></b></div><div>PALETTE<i></i><b></b></div><div>GRADIENTS<i></i><b></b></div><div>USAGE<i></i><b></b></div><div>STYLE GUIDE<i></i><b></b></div></div>
+<div class="abs decor"><span>SEC 00</span><span>MARK VII</span></div>
 <div class="abs metal stretch" style="top:268px">KRA</div>
 <div class="abs metal stretch" style="top:618px;left:44px">TOS</div>
 <img class="abs" src="{helmet}" style="right:64px;bottom:52px;height:150px">
@@ -80,21 +83,87 @@ body { height: 1000px; }
 """
 
 HEADER = """
-<style>body { height: 260px; }
-.grid { right: 0; top: 0; width: 760px; height: 260px; -webkit-mask-image: linear-gradient(90deg, transparent, #000); opacity: .7; }
-.neb { right: -200px; top: -260px; width: 1100px; height: 700px; background: radial-gradient(closest-side, #7928ca29, #3b82f614 55%, transparent); }
+<style>body { height: 360px; }
+.grid { right: 0; top: 0; width: 900px; height: 360px; -webkit-mask-image: linear-gradient(90deg, transparent, #000); opacity: .7; }
+.neb { right: -200px; top: -200px; width: 1200px; height: 760px; background: radial-gradient(closest-side, #7928ca29, #3b82f614 55%, transparent); }
 </style>
 <div class="abs neb"></div><div class="grid"></div>
-<div class="abs" style="left:38px;top:46px;font-weight:300;font-size:30px;letter-spacing:3px;color:var(--kratos-label)">{eyebrow}</div>
-<div class="abs stretch" style="left:64px;top:102px;font-size:116px;letter-spacing:3px">{title}</div>
-<div class="abs" style="left:0;right:0;bottom:0;height:2px;background:var(--kratos-line)"></div>
+<div class="abs decor"><span>SEC {number}</span><span>KRATOS</span></div>
+<div class="abs" style="left:38px;top:92px;font-weight:300;font-size:32px;letter-spacing:3px;color:var(--kratos-label)">{eyebrow}</div>
+<div class="abs stretch" style="left:62px;top:156px;font-size:160px;letter-spacing:3px">{title}</div>
+"""
+
+STATS = """
+<style>body { height: 250px; }
+.row { position: absolute; inset: 22px 0 22px 0; display: flex; border-top: 2px solid var(--kratos-line); border-bottom: 2px solid var(--kratos-line); }
+.stat { flex: 1; padding: 42px 38px; } .stat + .stat { border-left: 2px solid var(--kratos-line); }
+.num { font-size: 84px; background: var(--kratos-gradient-steel); -webkit-background-clip: text; color: transparent; display: inline-block; }
+.cap { margin-top: 18px; font-weight: 500; font-size: 20px; letter-spacing: 4px; color: var(--kratos-muted); }
+</style><div class="row">{cells}</div>
+"""
+
+PLATE = """
+<style>body { height: {height}px; }
+.head { left: 38px; right: 48px; top: 34px; display: flex; align-items: baseline; gap: 34px; }
+.rows { position: absolute; left: 0; right: 0; top: 116px; bottom: 0; display: flex; flex-direction: column; }
+.row { flex: 1; display: flex; border-top: 2px solid var(--kratos-line); }
+.cell { flex: 1; position: relative; } .cell + .cell { border-left: 2px solid var(--kratos-line); }
+.key { flex: 1.9; }
+.fill { position: absolute; inset: 0 0 106px 0; border-bottom: 2px solid var(--kratos-line); }
+.bar { position: absolute; left: 38px; top: 34px; bottom: 34px; width: 22px; }
+.name { font-size: 27px; margin-bottom: 11px; } .hex { font-weight: 500; font-size: 24px; letter-spacing: 3px; color: var(--kratos-label); }
+.text { position: absolute; left: 38px; bottom: 20px; } .beside { left: 86px; bottom: 34px; }
+</style>
+<div class="abs head"><div class="stretch" style="font-size:52px">{title}</div><div style="font-weight:300;font-size:25px;letter-spacing:1px;color:var(--kratos-label)">{about}</div></div>
+<div class="rows">{rows}</div>
+"""
+
+METAL = """
+<style>body { height: 560px; }
+.grid { left: 0; top: 0; width: 1600px; height: 560px; opacity: .55; -webkit-mask-image: linear-gradient(90deg, #000, transparent 80%); }
+.t { -webkit-background-clip: text; color: transparent; display: inline-block; white-space: nowrap; }
+.cap { font-weight: 500; font-size: 18px; letter-spacing: 4px; color: var(--kratos-muted); }
+</style><div class="grid"></div>
+<div class="abs" style="left:38px;top:44px"><div class="t tag" style="font-size:52px;letter-spacing:8px">BITS GOA</div></div>
+<div class="abs cap" style="right:48px;top:66px">MOLTEN TAG</div>
+<div class="abs" style="left:30px;top:138px"><div class="t" style="font-weight:300;font-size:210px;line-height:1;letter-spacing:8px;background-image:var(--kratos-gradient-steel-hero)">MARK VII</div></div>
+<div class="abs cap" style="right:48px;top:250px">STEEL, HERO</div>
+<div class="abs" style="left:38px;top:384px"><div class="t stretch" style="font-size:128px;background-image:var(--kratos-gradient-steel)">2027</div></div>
+<div class="abs cap" style="right:48px;top:446px">STEEL</div>
 """
 
 FOOTER = """
-<style>body { height: 200px; }</style>
-<div class="abs" style="left:0;right:0;bottom:36px;height:2px;background:var(--kratos-gunmetal)"></div>
-<img class="abs" src="{helmet}" style="left:50%;transform:translateX(-50%);bottom:38px;height:132px">
+<style>body { height: 400px; } .echo { left: -14px; top: 22px; font-size: 150px; letter-spacing: 2px; } .echo div { margin-bottom: -4px; }</style>
+<div class="abs echo stretch"><div>KRATOS</div><div style="opacity:.3">KRATOS</div><div style="opacity:.1">KRATOS</div></div>
+<img class="abs" src="{helmet}" style="right:64px;bottom:44px;height:170px">
 """
+
+
+def stats():
+    colors = sum(len(group["colors"]) for group in PALETTE["groups"].values())
+    cells = ((colors, "COLOURS"), (len(PALETTE["gradients"]), "GRADIENTS"), (1, "YELLOW PER PIECE"), (0, "CORNER RADIUS"))
+    return STATS.replace("{cells}", "".join(
+        f'<div class="stat"><div class="num stretch">{n}</div><div class="cap">{caption}</div></div>' for n, caption in cells))
+
+
+def plate(key, group):
+    """Void and Steel are shown as surfaces. Signal and Spectral are never fills, so they get thin bars."""
+    colors = list(group["colors"].items())
+    surface = key in ("void", "steel")
+    per_row = (len(colors) + 1) // 2 if surface else len(colors)
+    lead = {"void": "void", "steel": "bone"}.get(key)
+    rows = ""
+    for i in range(0, len(colors), per_row):
+        rows += '<div class="row">'
+        for name, c in colors[i:i + per_row]:
+            label = f'<div class="name stretch">{c["name"].replace(" ", "<br>")}</div><div class="hex">{c["hex"]}</div>'
+            shape, side = ("fill", "") if surface else ("bar", " beside")
+            rows += (f'<div class="cell{" key" if name == lead else ""}"><div class="{shape}" style="background:{c["hex"]}"></div>'
+                     f'<div class="text{side}">{label}</div></div>')
+        rows += "</div>"
+    height = 116 + (290 * 2 if surface else 210)
+    page = PLATE.replace("{height}", str(height)).replace("{title}", group["name"]).replace("{about}", group["about"]).replace("{rows}", rows)
+    return page, height
 
 
 def find_browser():
@@ -131,11 +200,18 @@ def render(browser, body, height, target):
 def main():
     browser = find_browser()
     helmet = (ASSETS / "logo" / "helmet.png").as_uri()
-    render(browser, BANNER.replace("{helmet}", helmet), 1000, ASSETS / "banner.png")
-    render(browser, FOOTER.replace("{helmet}", helmet), 200, ASSETS / "footer.png")
-    for name, (eyebrow, title) in HEADERS.items():
-        body = HEADER.replace("{eyebrow}", eyebrow).replace("{title}", title)
-        render(browser, body, 260, ASSETS / "headers" / f"{name}.png")
+    jobs = [
+        (BANNER.replace("{helmet}", helmet), 1000, "banner.png"),
+        (FOOTER.replace("{helmet}", helmet), 400, "footer.png"),
+        (stats(), 250, "stats.png"),
+        (METAL, 560, "plates/gradients.png"),
+    ]
+    jobs += [(*plate(key, group), f"plates/{key}.png") for key, group in PALETTE["groups"].items()]
+    for number, (name, (eyebrow, title)) in enumerate(HEADERS.items(), 1):
+        body = HEADER.replace("{number}", f"{number:02}").replace("{eyebrow}", eyebrow).replace("{title}", title)
+        jobs.append((body, 360, f"headers/{name}.png"))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(lambda job: render(browser, job[0], job[1], ASSETS / job[2]), jobs))
 
 
 if __name__ == "__main__":

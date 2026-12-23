@@ -1,4 +1,4 @@
-"""Generate palette.css, the swatches and the README tables from palette.json.
+"""Generate palette.css and the README colour sheets from palette.json.
 
     python scripts/build.py           write everything
     python scripts/build.py --check   exit 1 if anything is out of date
@@ -46,51 +46,22 @@ def css():
     return "\n".join(out + ["}", ""])
 
 
-def swatch(hex_code):
-    # The grey stroke keeps black visible on GitHub dark and white visible on GitHub light.
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">'
-        f'<rect x="1" y="1" width="44" height="44" fill="{hex_code}" stroke="#555555" stroke-width="2"/></svg>\n'
-    )
+def palette_sheet():
+    out = ["```text"]
+    for group in PALETTE["groups"].values():
+        out.append(f"{group['name'].upper()} {'—' * (75 - len(group['name']))}·")
+        for c in group["colors"].values():
+            out.append(f"{c['name'].upper():<15}{c['hex']}   {rgb_text(c['hex']):<20}{hsl_text(c['hex'])}")
+        out.append("")
+    return "\n".join(out[:-1] + ["```"])
 
 
-def gradient_swatch(gradient):
-    stops = "".join(f'<stop offset="{at}%" stop-color="{color}"/>' for color, at in gradient["stops"])
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="46" viewBox="0 0 360 46">'
-        f'<defs><linearGradient id="g">{stops}</linearGradient></defs>'
-        '<rect x="1" y="1" width="358" height="44" fill="url(#g)" stroke="#555555" stroke-width="2"/></svg>\n'
-    )
-
-
-def palette_tables():
-    out = []
-    for i, group in enumerate(PALETTE["groups"].values()):
-        out += [
-            "<details open>" if i == 0 else "<details>",
-            f"<summary><b>{group['name'].upper()}</b> &nbsp;//&nbsp; {group['about']}</summary>",
-            "<table>",
-            "\t<tr><th></th><th>Name</th><th>Hex</th><th>RGB</th><th>HSL</th><th>Role</th></tr>",
-        ]
-        for key, c in group["colors"].items():
-            out.append(
-                f'\t<tr><td><img src="assets/palette/{key}.svg" width="23" alt=""/></td><td>{c["name"]}</td>'
-                f'<td><code>{c["hex"]}</code></td><td><code>{rgb_text(c["hex"])}</code></td>'
-                f'<td><code>{hsl_text(c["hex"])}</code></td><td>{c["role"]}</td></tr>'
-            )
-        out += ["</table>", "</details>"]
-    return "\n".join(out)
-
-
-def gradient_table():
-    out = ["<table>", "\t<tr><th></th><th>Name</th><th>Stops</th><th>Role</th></tr>"]
-    for key, g in PALETTE["gradients"].items():
-        stops = " ".join(f"<code>{color} {at}%</code>" for color, at in g["stops"])
-        out.append(
-            f'\t<tr><td><img src="assets/palette/gradient-{key}.svg" width="180" alt=""/></td>'
-            f'<td>{g["name"]}</td><td>{stops}</td><td>{g["role"]}</td></tr>'
-        )
-    return "\n".join(out + ["</table>"])
+def gradient_sheet():
+    out = ["```text"]
+    for g in PALETTE["gradients"].values():
+        stops = "  →  ".join(f"{color} {at}%" for color, at in g["stops"])
+        out.append(f"{g['name'].upper():<15}{stops}")
+    return "\n".join(out + ["```"])
 
 
 def fill(text, name, body):
@@ -104,15 +75,9 @@ def fill(text, name, body):
 
 def outputs():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    readme = fill(readme, "PALETTE", palette_tables())
-    readme = fill(readme, "GRADIENTS", gradient_table())
-    files = {"README.md": readme, "palette.css": css()}
-    for group in PALETTE["groups"].values():
-        for key, c in group["colors"].items():
-            files[f"assets/palette/{key}.svg"] = swatch(c["hex"])
-    for key, g in PALETTE["gradients"].items():
-        files[f"assets/palette/gradient-{key}.svg"] = gradient_swatch(g)
-    return files
+    readme = fill(readme, "PALETTE", palette_sheet())
+    readme = fill(readme, "GRADIENTS", gradient_sheet())
+    return {"README.md": readme, "palette.css": css()}
 
 
 def main():
@@ -125,7 +90,6 @@ def main():
         print("Out of date: " + ", ".join(stale) if stale else f"{len(files)} files up to date")
         return 1 if stale else 0
     for name in stale:
-        (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / name).write_text(files[name], encoding="utf-8", newline="\n")
     print(f"Wrote {len(stale)} of {len(files)} files")
     return 0
